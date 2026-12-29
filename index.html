@@ -1168,6 +1168,44 @@ body.experience-locked main > section:not(.intro) {
     height: 130px;
   }
 }
+
+/* Organise les cartes en grille responsive */
+.memories-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+/* Style de chaque petite carte */
+.memory-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Force les photos et vidéos à avoir une petite taille carrée */
+.memory-photo,
+.memory-video {
+  width: 100%;
+  height: 150px;
+  object-fit: cover; /* Recadre proprement sans déformer l'image */
+  border-radius: 8px;
+  display: block;
+}
+
+/* Ajuste la taille du texte sous chaque miniature */
+.memory-caption,
+.memory-note {
+  font-size: 0.85rem;
+  margin-top: 8px;
+  text-align: center;
+}
+
 </style>
 </head>
 
