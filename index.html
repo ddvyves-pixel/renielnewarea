@@ -503,6 +503,98 @@ footer {
   line-height: 2;
 }
 
+
+/* NOS SOUVENIRS */
+.memories-section {
+  padding-top: 85px;
+  padding-bottom: 100px;
+  background: linear-gradient(180deg, rgba(26,11,19,.72), rgba(16,8,13,.96));
+  text-align: center;
+}
+
+.memories-intro {
+  max-width: 650px;
+  margin: 0 auto 32px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2.1;
+}
+
+.memories-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 28px;
+  border: 1px solid var(--gold);
+  border-radius: 40px;
+  background: rgba(217,184,121,.07);
+  color: var(--gold-light);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .35s ease;
+}
+
+.memories-trigger:hover {
+  background: var(--gold);
+  color: #211016;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px rgba(217,184,121,.16);
+}
+
+.memories-gallery {
+  display: none;
+  max-width: 760px;
+  margin: 38px auto 0;
+  text-align: left;
+  animation: screenEnter .8s ease both;
+}
+
+.memories-gallery.is-open { display: block; }
+
+.memory-card {
+  padding: 14px;
+  border: 1px solid rgba(217,184,121,.25);
+  border-radius: 8px;
+  background: rgba(255,255,255,.035);
+  box-shadow: 0 18px 55px rgba(0,0,0,.22);
+}
+
+.memory-video {
+  display: block;
+  width: 100%;
+  max-height: 620px;
+  border-radius: 4px;
+  background: #080608;
+  object-fit: contain;
+}
+
+.memory-caption {
+  padding: 17px 8px 5px;
+  color: var(--muted);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.memory-note {
+  margin-top: 18px;
+  color: #a88e98;
+  font-size: 10px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .memories-trigger { width: 100%; max-width: 340px; padding: 16px 18px; }
+  .memory-card { padding: 8px; }
+  .memory-caption { font-size: 18px; }
+}
+
 /* PETALS */
 
 .petal {
@@ -1294,6 +1386,118 @@ body.experience-locked main > section:not(.intro) {
     </div>
   </section>
 
+  <!-- NOS SOUVENIRS : juste après la lettre -->
+  <section class="memories-section" id="memories-section">
+    <div class="container">
+      <div class="eyebrow reveal">Un petit voyage dans le temps</div>
+      <h2 class="section-title reveal">
+        Nos souvenirs,<br>
+        <span class="script gold">précieux pour toujours.</span>
+      </h2>
+      <p class="memories-intro reveal">
+        Certains instants restent gravés bien au-delà des photos.
+        J'aimerais te permettre de revoir quelques fragments de notre histoire,
+        avec toute la tendresse qu'ils méritent.
+      </p>
+
+      <button class="memories-trigger reveal" type="button"
+              onclick="showMemories()" aria-expanded="false"
+              aria-controls="memories-gallery">
+        <span aria-hidden="true">♡</span> Revivre nos souvenirs
+      </button>
+
+      <div class="memories-gallery" id="memories-gallery" aria-hidden="true">
+        <div class="memory-card">
+          <video class="memory-video" controls playsinline preload="metadata">
+            <source src="vid1.mp4" type="video/mp4">
+          </video>
+          <p class="memory-caption">Un petit morceau de notre histoire… ❤️</p>
+        </div>
+         <div class="memory-card">
+          <video class="memory-video" controls playsinline preload="metadata">
+            <source src="vid2.mp4" type="video/mp4">
+          </video>
+        </div>
+         <div class="memory-card">
+          <video class="memory-video" controls playsinline preload="metadata">
+            <source src="vid3.mp4" type="video/mp4">
+          </video>
+        </div>
+         <div class="memory-card">
+          <video class="memory-video" controls playsinline preload="metadata">
+            <source src="vid5.mp4" type="video/mp4">
+          </video>
+        </div>
+         <div class="memory-card">
+          <video class="memory-video" controls playsinline preload="metadata">
+            <source src="vid6.mp4" type="video/mp4">
+          </video>
+        </div>
+         <div class="memory-card">
+          <video class="memory-video" controls playsinline preload="metadata">
+            <source src="vid7.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="memory-note">
+          D'autres photos et vidéos pourront venir rejoindre cet album au fil du temps.
+        </p>
+      </div>
+      <div class="memory-card">
+    <img class="memory-photo" src="img1.jpg" alt="Souvenir">
+    <p class="memory-caption">Un autre beau moment 📸</p>
+  </div>
+  <div class="memory-card">
+    <img class="memory-photo" src="img2.jpg" alt="Souvenir">
+    <p class="memory-caption">Un autre beau moment 📸</p>
+  </div>
+  <div class="memory-card">
+    <img class="memory-photo" src="img3.jpg" alt="Souvenir">
+    <p class="memory-caption">Un autre beau moment 📸</p>
+  </div>
+  <div class="memory-card">
+    <img class="memory-photo" src="img4.jpg" alt="Souvenir">
+    <p class="memory-caption">Un autre beau moment 📸</p>
+  </div>
+  <div class="memory-card">
+    <img class="memory-photo" src="img5.jpg" alt="Souvenir">
+    <p class="memory-caption">Un autre beau moment 📸</p>
+  </div>
+  <div class="memory-card">
+    <img class="memory-photo" src="img6.jpg" alt="Souvenir">
+    <p class="memory-caption">Un autre beau moment 📸</p>
+  </div>
+  <div class="memory-card">
+    <img class="memory-photo" src="img7.jpg" alt="Souvenir">
+    <p class="memory-caption">Un autre beau moment 📸</p>
+  </div>
+  <div class="memory-card">
+    <img class="memory-photo" src="img8.jpg" alt="Souvenir">
+    <p class="memory-caption">Un autre beau moment 📸</p>
+  </div>
+  <div class="memory-card">
+    <img class="memory-photo" src="img9.jpg" alt="Souvenir">
+    <p class="memory-caption">Un autre beau moment 📸</p>
+  </div>
+  <div class="memory-card">
+    <img class="memory-photo" src="img10.jpg" alt="Souvenir">
+    <p class="memory-caption">Un autre beau moment 📸</p>
+  </div>
+  <div class="memory-card">
+    <img class="memory-photo" src="img11.jpg" alt="Souvenir">
+    <p class="memory-caption">Un autre beau moment 📸</p>
+  </div>
+  <div class="memory-card">
+    <img class="memory-photo" src="img12.jpg" alt="Souvenir">
+    <p class="memory-caption">Un autre beau moment 📸</p>
+  </div>
+  <div class="memory-card">
+    <img class="memory-photo" src="img13.jpg" alt="Souvenir">
+    <p class="memory-caption">Un autre beau moment 📸</p>
+  </div>
+  
+    </div>
+  </section>
+
   <!-- PROMESSE -->
   <section class="promise-section">
     <div class="container">
@@ -1488,6 +1692,31 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 1800);
     };
 
+
+    // ======================================
+    // OUVRIR L'ALBUM DE SOUVENIRS
+    // ======================================
+
+    window.showMemories = function () {
+        const gallery = document.getElementById('memories-gallery');
+        const button = document.querySelector('.memories-trigger');
+        const isOpen = gallery.classList.toggle('is-open');
+
+        gallery.setAttribute('aria-hidden', String(!isOpen));
+        button.setAttribute('aria-expanded', String(isOpen));
+        button.innerHTML = isOpen
+            ? '<span aria-hidden="true">♡</span> Refermer nos souvenirs'
+            : '<span aria-hidden="true">♡</span> Revivre nos souvenirs';
+
+        if (isOpen) {
+            setTimeout(() => {
+                gallery.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        } else {
+            const video = gallery.querySelector('video');
+            if (video) video.pause();
+        }
+    };
 
     // ======================================
     // PÉTALES QUI TOMBENT
